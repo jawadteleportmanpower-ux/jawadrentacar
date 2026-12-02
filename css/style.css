@@ -60,7 +60,16 @@ header {
 header .w { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .logo { font-size: 20px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
 .logo span { color: var(--brand); }
-.logo img { height: 40px; width: auto; }
+.logo img {
+  height: 46px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+@media (max-width: 700px) {
+  .logo img { height: 36px; max-width: 150px; }
+}
 
 nav { display: flex; gap: 24px; font-weight: 500; font-size: 14px; }
 nav a { padding: 24px 0; border-bottom: 2px solid transparent; color: #d1d5db; }
