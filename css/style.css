@@ -92,12 +92,13 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   header.open nav a { padding: 14px 0; border-bottom: 1px solid var(--border); }
 }
 
-/* Home Hero — Full Showroom Image with Crisp Text Overlay on Top */
+/* Home Hero — Full Showroom Image (Bumper-to-Roof Clear) with Crisp Text Overlay */
 .hero {
   position: relative;
   background: #0b0d11;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+  padding: 0;
 }
 .hero .w {
   position: relative;
@@ -109,9 +110,6 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   grid-area: 1 / 1;
   width: 100%;
   height: auto;
-  max-height: 82vh;
-  object-fit: cover;
-  object-position: center center;
   display: block;
 }
 .hero .w::after {
@@ -119,10 +117,10 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   grid-area: 1 / 1;
   background: linear-gradient(
     0deg,
-    rgba(11, 13, 17, 0.96) 0%,
-    rgba(11, 13, 17, 0.72) 42%,
-    rgba(11, 13, 17, 0.18) 78%,
-    rgba(11, 13, 17, 0.08) 100%
+    rgba(11, 13, 17, 0.78) 0%,
+    rgba(11, 13, 17, 0.52) 42%,
+    rgba(11, 13, 17, 0.14) 76%,
+    rgba(11, 13, 17, 0.05) 100%
   );
   pointer-events: none;
 }
@@ -133,7 +131,7 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px 38px;
+  padding: 40px 20px 34px;
 }
 .badge {
   display: inline-block;
@@ -147,7 +145,7 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   margin-bottom: 12px;
 }
 .hero h1 {
-  font-size: clamp(26px, 4.4vw, 48px);
+  font-size: clamp(24px, 4.4vw, 48px);
   font-weight: 800;
   color: #fff;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
@@ -156,8 +154,8 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
 .hero h1 em, .ph2 h1 em { font-style: normal; color: var(--brand); }
 .hero p {
   color: #f3f4f6;
-  margin: 12px 0 22px;
-  font-size: clamp(14px, 1.8vw, 16px);
+  margin: 10px 0 20px;
+  font-size: clamp(13.5px, 1.8vw, 16px);
   max-width: 640px;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
@@ -165,22 +163,21 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
 
 @media (max-width: 768px) {
   .hero-bg {
-    min-height: 430px;
-    max-height: none;
+    min-height: 410px;
     object-fit: cover;
-    object-position: center 22%;
+    object-position: center bottom;
   }
   .hero .w::after {
     background: linear-gradient(
       0deg,
-      rgba(11, 13, 17, 0.98) 0%,
-      rgba(11, 13, 17, 0.85) 50%,
-      rgba(11, 13, 17, 0.15) 85%,
+      rgba(11, 13, 17, 0.86) 0%,
+      rgba(11, 13, 17, 0.65) 48%,
+      rgba(11, 13, 17, 0.12) 82%,
       transparent 100%
     );
   }
   .hi {
-    padding: 130px 18px 26px;
+    padding: 120px 18px 22px;
   }
 }
 
@@ -315,13 +312,11 @@ footer a:hover { color: var(--brand); }
 }
 @media (max-width: 700px) {
   .pg2 { grid-template-columns: 1fr; }
-  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; gap: 10px; }
-  .mbar .btn { flex: 1; min-height: 44px; }
-  .wa { display: none; }
-  body { padding-bottom: 70px; }
+  .mbar { display: none; }
+  .wa { display: inline-flex; width: 54px; height: 54px; right: 16px; bottom: 16px; }
 }
 
-/* WhatsApp Floating Circle Button & Mobile Button */
+/* WhatsApp Floating Circle Button (Desktop & Mobile Both) */
 .wa {
   width: 58px;
   height: 58px;
@@ -333,7 +328,5 @@ footer a:hover { color: var(--brand); }
   border-color: #25D366;
   color: #fff;
 }
-.wa svg { width: 28px; height: 28px; }
-.mbar .btn:first-child { background: #25D366; border-color: #25D366; color: #fff; }
-.wa:hover, .mbar .btn:first-child:hover { background: #1ebe5d; border-color: #1ebe5d; transform: scale(1.06); }
-.wa svg, .mbar .btn svg { flex-shrink: 0; }
+.wa svg { width: 28px; height: 28px; flex-shrink: 0; }
+.wa:hover { background: #1ebe5d; border-color: #1ebe5d; transform: scale(1.06); }
