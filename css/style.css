@@ -199,7 +199,27 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
     width: 100%;
     height: 540px;
     object-fit: cover;
-    object-position: center center;
+    object-position: 0% center;
+  }
+  .hero-slides .s1 {
+    animation: heroPan1 14s infinite linear;
+  }
+  .hero-slides .s2 {
+    opacity: 0;
+    animation: heroPan2 14s infinite linear;
+  }
+  @keyframes heroPan1 {
+    0% { opacity: 1; object-position: 0% center; }
+    45% { opacity: 1; object-position: 100% center; }
+    50% { opacity: 0; object-position: 100% center; }
+    95% { opacity: 0; object-position: 0% center; }
+    100% { opacity: 1; object-position: 0% center; }
+  }
+  @keyframes heroPan2 {
+    0%, 45% { opacity: 0; object-position: 0% center; }
+    50% { opacity: 1; object-position: 0% center; }
+    95% { opacity: 1; object-position: 100% center; }
+    100% { opacity: 0; object-position: 100% center; }
   }
   .hi {
     padding: 16px 14px;
