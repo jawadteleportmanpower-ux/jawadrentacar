@@ -92,7 +92,7 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   header.open nav a { padding: 14px 0; border-bottom: 1px solid var(--border); }
 }
 
-/* Home Hero — Boxless Clean Text in Middle, Board on Top, All 3 Cars Clear Below */
+/* Home Hero — Fast 2-Image Slider with Boxless Clean Text Overlay */
 .hero, .hero-section {
   position: relative;
   width: 100%;
@@ -107,15 +107,39 @@ nav a:hover, nav a.on { color: var(--brand); border-color: var(--brand); }
   padding: 0;
   display: grid;
 }
+.hero-slides {
+  grid-area: 1 / 1;
+  display: grid;
+  width: 100%;
+}
 .hero-bg, .hero-image {
   grid-area: 1 / 1;
   width: 100%;
   height: auto;
   display: block;
+  will-change: opacity;
+}
+.hero-slides .s1 {
+  animation: heroFade1 10s infinite ease-in-out;
+}
+.hero-slides .s2 {
+  opacity: 0;
+  animation: heroFade2 10s infinite ease-in-out;
+}
+@keyframes heroFade1 {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes heroFade2 {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
 }
 .hero .w::after {
   content: "";
   grid-area: 1 / 1;
+  z-index: 1;
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.05) 0%,
